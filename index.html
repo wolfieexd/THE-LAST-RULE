@@ -53,7 +53,8 @@
     <main></main>
     <section
       id="boot"
-      role="status"
+      hidden
+      role="alert"
       style="
         position: fixed;
         inset: 0;
@@ -65,44 +66,56 @@
         font: 18px system-ui;
       "
     >
-      <strong style="color: #ff914c">THE LAST RULE · NO MERCY</strong>
-      <p>Loading the Yard… If loading stalls, check your connection and reload the game.</p>
-      <a style="color: inherit" href="">Reload game</a>
-      <noscript>
-        <section
-          style="
-            position: fixed;
-            inset: 0;
-            overflow: auto;
-            background: #191613;
-            padding: 12vh 7vw;
-            text-align: left;
-            line-height: 1.5;
-          "
-        >
-          <article style="max-width: 38rem; margin: auto">
-            <h1 style="font: bold 2rem system-ui; color: #ff914c; letter-spacing: normal; white-space: normal">
-              The Last Rule: No Mercy
-            </h1>
-            <p>
-              Enable JavaScript and reload to play this free 3D survival brawler in a desktop browser with
-              WebGL 2.
-            </p>
-            <h2 style="font: bold 1.3rem system-ui">How to survive the Yard</h2>
-            <p>
-              Face seven AI opponents. When the siren sounds, everyone outside the yellow ring is eliminated.
-              The dotted circle on the radar shows where the ring will stop. The last contestant standing
-              wins.
-            </p>
-            <p>
-              Move with WASD and turn with the mouse. Left-click to attack, right-click to grab and shove, and
-              press Space to dodge. Press E at the center lever to redirect the ring.
-            </p>
-            <a style="color: #ffb659" href="">Reload game</a>
-          </article>
-        </section>
-      </noscript>
+      <p>The game couldn’t start. Check your connection and reload.</p>
+      <a style="color: inherit" href="">Try again</a>
     </section>
+    <script>
+      // The game module builds the menu before DOMContentLoaded, even on slow connections.
+      document.addEventListener(
+        'DOMContentLoaded',
+        () => {
+          if (!document.querySelector('main').firstElementChild)
+            document.getElementById('boot').hidden = false
+        },
+        { once: true },
+      )
+    </script>
+    <noscript>
+      <section
+        style="
+          position: fixed;
+          inset: 0;
+          z-index: 200;
+          color: #fff2d8;
+          font: 18px system-ui;
+          overflow: auto;
+          background: #191613;
+          padding: 12vh 7vw;
+          text-align: left;
+          line-height: 1.5;
+        "
+      >
+        <article style="max-width: 38rem; margin: auto">
+          <h1 style="font: bold 2rem system-ui; color: #ff914c; letter-spacing: normal; white-space: normal">
+            The Last Rule: No Mercy
+          </h1>
+          <p>
+            Enable JavaScript and reload to play this free 3D survival brawler in a desktop browser with WebGL
+            2.
+          </p>
+          <h2 style="font: bold 1.3rem system-ui">How to survive the Yard</h2>
+          <p>
+            Face seven AI opponents. When the siren sounds, everyone outside the yellow ring is eliminated.
+            The dotted circle on the radar shows where the ring will stop. The last contestant standing wins.
+          </p>
+          <p>
+            Move with WASD and turn with the mouse. Left-click to attack, right-click to grab and shove, and
+            press Space to dodge. Press E at the center lever to redirect the ring.
+          </p>
+          <a style="color: #ffb659" href="">Try again</a>
+        </article>
+      </section>
+    </noscript>
     <button type="button" id="fullscreen" aria-label="Enter fullscreen" aria-keyshortcuts="Alt+Enter">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path class="expand" d="M9 4H4V9 M15 4H20V9 M4 15V20H9 M15 20H20V15" />

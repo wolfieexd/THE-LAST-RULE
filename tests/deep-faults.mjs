@@ -1,9 +1,9 @@
 import { chromium } from 'playwright'
 import assert from 'node:assert/strict'
 const b = await chromium.launch({ channel: 'chrome' })
-const url = 'http://127.0.0.1:4173/?seed=14'
+const url = (process.env.GAME_URL || 'http://127.0.0.1:4173/') + '?seed=14'
 try {
-  for (const kind of ['webgl', 'asset', 'storage', 'corrupt', 'device']) {
+  for (const kind of ['slow', 'webgl', 'asset', 'storage', 'corrupt', 'device']) {
     const p = await b.newPage({ viewport: { width: 1024, height: 640 } })
     const errors = []
     p.on('pageerror', (e) => errors.push(e.message))
@@ -39,6 +39,28 @@ try {
         }
       }
     }, kind)
+    if (kind === 'slow') {
+      let resume
+      const pending = new Promise((resolve) => {
+        resume = resolve
+      })
+      await p.route('**/*.js', async (route) => {
+        await pending
+        await route.continue()
+      })
+      const loading = p.goto(url)
+      await p.locator('#boot').waitFor({ state: 'attached' })
+      assert.equal(await p.isVisible('#boot'), false)
+      assert.doesNotMatch(await p.innerText('body'), /Loading the Yard|Reload game/i)
+      resume()
+      await loading
+      await p.waitForSelector('[data-a=quick]')
+      assert.equal(await p.isVisible('#boot'), false)
+      assert.deepEqual(errors, [])
+      console.log('PASS', kind)
+      await p.close()
+      continue
+    }
     if (kind === 'asset') await p.route('**/*.js', (r) => r.abort())
     await p.goto(url)
     if (kind === 'webgl' || kind === 'asset') {
