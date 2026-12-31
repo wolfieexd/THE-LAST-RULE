@@ -1,0 +1,36 @@
+import { chromium } from 'playwright'
+let b = await chromium.launch({ channel: 'chrome' }),
+  p = await b.newPage({ viewport: { width: 1366, height: 768 } })
+p.setDefaultTimeout(30000)
+const shot = (n) => p.screenshot({ path: 'out/' + n + '.jpg', quality: 94 })
+p.on('pageerror', (e) => console.log(e.message))
+p.on('console', (m) => {
+  if (m.type() === 'error') console.log(m.text().slice(0, 550))
+})
+try {
+  await p.goto('http://127.0.0.1:4173/?seed=5')
+  await p.waitForSelector('.launch')
+  await p.waitForTimeout(1300)
+  await shot('home')
+  await p.click('.launch .primary')
+  await p.mouse.move(10, 10)
+  await p.keyboard.press('F3')
+  await p.waitForTimeout(3150)
+  await p.keyboard.down('w')
+  await p.waitForTimeout(740)
+  await p.keyboard.up('w')
+  await shot('arena')
+  await p.keyboard.down('j')
+  await p.waitForTimeout(1450)
+  await shot('clash')
+  await p.keyboard.up('j')
+  await p.keyboard.down('k')
+  await p.waitForTimeout(610)
+  await shot('grab')
+  await p.keyboard.up('k')
+  await p.waitForTimeout(3000)
+  console.log(await p.innerText('#stats'))
+  await shot('control')
+} finally {
+  await b.close()
+}

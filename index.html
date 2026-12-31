@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#070b19" />
+    <title>THE LAST RULE · NO MERCY</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M5 8h54L32 57Z' fill='orange'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <canvas id="world"></canvas>
+    <div id="labels"></div>
+    <div id="hud" hidden>
+      <div id="rule">
+        <small id="round"></small>
+        <h2 id="title"></h2>
+        <div id="brief"></div>
+        <i id="time"></i>
+      </div>
+      <div id="counter"></div>
+      <div id="timer"></div>
+      <button id="pause" data-a="pause" aria-label="Pause">Ⅱ</button>
+      <div id="feed"></div>
+      <div id="voice"></div>
+      <div id="count"></div>
+      <div id="dir" hidden></div>
+      <div id="hit"></div>
+      <div id="status"></div>
+      <div id="tool"></div>
+      <section id="meter">
+        <small id="who"></small>
+        <div class="bar stamina"><i></i></div>
+        <div class="bar life"><i></i></div>
+        <div id="skills"></div>
+      </section>
+      <div id="hint"></div>
+      <section id="spectate" hidden>
+        <div id="watchInfo" role="status"></div>
+        <button data-a="prev" aria-label="Previous contestant">‹ Prev</button>
+        <button data-a="next" aria-label="Next contestant">Next ›</button>
+        <button data-a="restartWatch" id="watchAgain">Rematch</button>
+        <button data-a="exitWatch">Hub</button>
+      </section>
+      <canvas id="radar" width="320" height="320"></canvas>
+    </div>
+    <div id="stats" hidden></div>
+    <main></main>
+    <section
+      id="boot"
+      role="status"
+      style="
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        background: #191613;
+        color: #fff2d8;
+        text-align: center;
+        padding: 28vh 6vw;
+        font: 18px system-ui;
+      "
+    >
+      <strong style="color: #ff914c">THE LAST RULE · NO MERCY</strong>
+      <p>Loading the Yard… If loading stalls, check your connection and reload the game.</p>
+      <a style="color: inherit" href="">Reload game</a>
+    </section>
+    <button type="button" id="fullscreen" aria-label="Enter fullscreen" aria-keyshortcuts="Alt+Enter">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path class="expand" d="M9 4H4V9 M15 4H20V9 M4 15V20H9 M15 20H20V15" />
+        <path class="collapse" d="M4 9H9V4 M15 4V9H20 M9 20V15H4 M15 20V15H20" />
+      </svg>
+      <span>Fullscreen</span>
+    </button>
+    <div id="screenNotice" role="status"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

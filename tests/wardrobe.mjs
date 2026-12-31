@@ -1,0 +1,101 @@
+import { chromium } from 'playwright'
+import assert from 'node:assert/strict'
+import { costumes, profile } from '../src/progress.js'
+import { mkdir } from 'node:fs/promises'
+await mkdir('out', { recursive: true })
+const b = await chromium.launch({ channel: 'chrome' })
+try {
+  const p = await b.newPage({ viewport: { width: 1366, height: 768 } })
+  const errors = []
+  p.on('pageerror', (e) => errors.push(e.message))
+  const click = (a) => p.click('[data-a="' + a + '"]')
+  const select = (k, v) => p.selectOption('[data-look="' + k + '"]', String(v))
+  const wait = (n) => p.waitForTimeout(n)
+  const shot = async (n) => {
+    await wait(260)
+    await p.screenshot({ path: 'out/wardrobe-' + n + '.jpg', quality: 92 })
+  }
+  const save = () => p.evaluate(() => JSON.parse(localStorage.getItem('last.survivor')))
+  const start = Date.now()
+  await p.goto('http://127.0.0.1:4173/?wardrobe')
+  await p.waitForSelector('[data-a=quick]')
+  console.log('guest hub loaded', Date.now() - start, 'ms')
+  await shot('hub')
+  await click('character')
+  await p.fill('#survivor', 'Rowan')
+  await select('outfit', 'worker')
+  await shot('new')
+  await click('saveLook')
+  assert.equal((await save()).look.outfit, 'worker')
+  await click('character')
+  await select('outfit', 'bomber')
+  await click('saveLook')
+  assert.equal((await save()).look.outfit, 'bomber')
+  await click('character')
+  await p.fill('#survivor', 'Rowan')
+  await select('presentation', 1)
+  await select('eyes', 1)
+  await select('headwear', 0)
+  await select('hair', 4)
+  await select('outfit', 'street')
+  await click('zoomIn')
+  await p.mouse.move(1050, 304)
+  await p.mouse.wheel(0, -125)
+  await wait(250)
+  assert.ok(Number(await p.getAttribute('#world', 'data-preview')) < 0.82)
+  await click('zoomOut')
+  await click('left')
+  await click('right')
+  await p.mouse.down()
+  await p.mouse.move(1090, 304, { steps: 7 })
+  await p.mouse.up()
+  await shot('editor')
+  await click('saveLook')
+  await p.waitForSelector('.launch')
+  await p.reload()
+  await click('character')
+  assert.equal(await p.inputValue('#survivor'), 'Rowan')
+  assert.equal(await p.inputValue('[data-look=outfit]'), 'street')
+  for (const [i, build] of ['Standard', 'Stocky', 'Lean'].entries()) {
+    await select('body', i)
+    await click('saveLook')
+    await p.waitForSelector('[data-a=character]')
+    await p.reload()
+    await click('character')
+    assert.equal((await save()).look.body, i)
+    assert.equal(await p.inputValue('[data-look=body]'), String(i))
+    assert.equal(await p.innerText('[data-look=body] option:checked'), build)
+    console.log('Saved and restored build', build)
+  }
+  await click('home')
+  // An isolated high-level visual fixture, independent of the earned purchase test.
+  const test = profile({ xp: 3500, owned: Object.keys(costumes), name: 'Rowan' })
+  await p.evaluate((s) => localStorage.setItem('last.survivor', JSON.stringify(s)), test)
+  await p.reload()
+  await click('character')
+  for (let k = 0; k < 3; k++) {
+    await select('presentation', k)
+    await select('hair', [1, 2, 4][k])
+    await select('headwear', [3, 0, 4][k])
+    await select('eyes', k)
+    for (const id of Object.keys(costumes)) {
+      await select('outfit', id)
+      await shot(k + '-' + id)
+    }
+  }
+  await p.setViewportSize({ width: 1024, height: 600 })
+  await shot('compact')
+  await p.setViewportSize({ width: 600, height: 820 })
+  await shot('portrait')
+  await p.setViewportSize({ width: 1366, height: 768 })
+  await click('saveLook')
+  await click('character')
+  await shot('catalog')
+  assert.equal((await save()).look.outfit, 'stealth')
+  assert.deepEqual(errors, [])
+  console.log(
+    'PASS all 24 presentation and costume pairs, zoom, presets, guest persistence, wardrobe, resize',
+  )
+} finally {
+  await b.close()
+}
