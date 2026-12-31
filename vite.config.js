@@ -24,7 +24,8 @@ function publicUrl(value) {
 
 export default ({ mode }) => {
   // Static crawlers must see final metadata without running the WebGL client.
-  const url = publicUrl(loadEnv(mode, process.cwd(), 'SITE_URL').SITE_URL)
+  const configured = loadEnv(mode, process.cwd(), 'SITE_URL').SITE_URL
+  const url = publicUrl(configured ?? (mode === 'production' ? 'https://the-last-rule.vercel.app/' : undefined))
   const image = url ? new URL(cover, url).href : './' + cover
   const game = {
     '@context': 'https://schema.org',

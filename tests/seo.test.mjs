@@ -7,7 +7,8 @@ async function render(site) {
   const previous = process.env.SITE_URL
   let options
   try {
-    process.env.SITE_URL = site
+    if (site === undefined) delete process.env.SITE_URL
+    else process.env.SITE_URL = site
     options = config({ mode: 'production' })
   } finally {
     if (previous === undefined) delete process.env.SITE_URL
@@ -33,6 +34,16 @@ async function render(site) {
   return { html, json, robots: get('robots.txt'), sitemap: get('sitemap.xml') }
 }
 
+test('default production build identifies the public game on Vercel', async () => {
+  const url = 'https://the-last-rule.vercel.app/'
+  const { html, json, robots, sitemap } = await render()
+  assert.equal(json.url, url)
+  assert.equal(json.image, url + 'the-last-rule-no-mercy.jpg')
+  assert.ok(html.includes('property="og:url" content="' + url + '"'))
+  assert.ok(html.includes('rel="canonical" href="' + url + '"'))
+  assert.ok(robots.includes('Sitemap: ' + url + 'sitemap.xml'))
+  assert.ok(sitemap.includes('<loc>' + url + '</loc>'))
+})
 test('portable build omits invented deployment URLs', async () => {
   const { html, json, robots, sitemap } = await render('')
   assert.equal(json.url, undefined)

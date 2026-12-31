@@ -2,6 +2,8 @@
 
 **Competition edition · Eight enter. One leaves.**
 
+[Play The Last Rule: No Mercy in your browser](https://the-last-rule.vercel.app/)
+
 Choose **Quick Play** to face seven AI opponents. Be inside the yellow ring when the siren sounds. Punch, dodge or throw opponents through the timber rails. The last contestant standing wins.
 
 ## Play or host the competition build
