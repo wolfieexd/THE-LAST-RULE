@@ -5,3 +5,5 @@ out
 *.zip
 *.webm
 data/
+.env
+.env.*

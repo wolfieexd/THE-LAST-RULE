@@ -4,6 +4,12 @@
 
 Use Node.js 22.14 or newer. Run npm ci and npm run build. Serve the contents of dist or The-Last-Rule-web.zip from an HTTP(S) document root. Fonts and art are local. Opening the HTML via file:// is unsupported. No login or API key is required. A static host by itself does not provide rooms.
 
+## Search and link previews
+
+The default build works before a domain exists. It includes game metadata, a local preview image, a JavaScript-free guide and robots.txt. Set `SITE_URL` to the final HTTPS directory including any hosting subpath in the build environment. For local builds you can put it in an ignored `.env.production.local` file. For Docker pass `--build-arg SITE_URL` from the configured environment.
+
+Run `npm run build` again when the public address changes. This sets the canonical URL, absolute social image URLs, VideoGame URL and sitemap.xml. Serve the whole output directory. For subpath hosting, add the full sitemap URL to the domain's root robots.txt as well. Check the published HTML, preview JPEG and sitemap before submitting the sitemap to search engines.
+
 ## Optional WebSocket rooms
 
 To enable the preserved multiplayer UI, use `npm.cmd run build -- --mode multiplayer` before starting the Node host. The default static build excludes matchmaking and rooms.

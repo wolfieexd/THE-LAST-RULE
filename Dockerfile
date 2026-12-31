@@ -4,6 +4,7 @@ COPY package*.json ./
 RUN npm ci
 COPY . .
 ARG GAME_MODE=production
+ARG SITE_URL
 RUN npm run build -- --mode "$GAME_MODE" && npm prune --omit=dev
 FROM node:22-slim
 WORKDIR /app

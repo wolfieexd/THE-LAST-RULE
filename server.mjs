@@ -28,6 +28,8 @@ const root = resolve('dist'),
     '.js': 'text/javascript',
     '.woff2': 'font/woff2',
     '.txt': 'text/plain',
+    '.xml': 'application/xml; charset=utf-8',
+    '.jpg': 'image/jpeg',
     '.woff': 'font/woff',
   }
 const server = createServer(async (req, res) => {

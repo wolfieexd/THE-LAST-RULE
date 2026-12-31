@@ -3,3 +3,5 @@ dist/
 out/
 *.zip
 data/
+.env
+.env.*
